@@ -9,8 +9,10 @@ In the root of the repository there should be some files and directories like:
 * tests
 * requierments (it should specify dependencies required to contribute to the project)
 
+### Entry point
 Entry point is the main python file (starting point) of our application, it should be in the root of the repository or in some well-known place which people who have never seen this project can easily find.
 
+### Packages
 All of the other python files should be organised in packages. Package is a directory that contains logically linked modules. In case of our application, good examples of packages could be:
 * gui, which contains GUI module with classes and functions providing interface
 * database, which contains modules related to databases
