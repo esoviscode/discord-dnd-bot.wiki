@@ -1,6 +1,8 @@
 # Game concept
 
-A turn-based multiplayer game that is loosely based on D&D, with the action taking place in a dungeon. The players explore a dungeon in a party, interacting with the game in a turn-based fashion. The enemies are also a part of the turn order, that means that they can move in between the players' moves.
+A turn-based multiplayer game that is loosely based on D&D, with the action taking place in a dungeon. 
+
+The players explore a dungeon in a party, interacting with the game in a turn-based fashion. The enemies are also a part of the turn order, that means that they can move in between the players' moves. The game is meant to be played by 2-6 players.
 
 The game is played by interacting with a bot on Discord via clicking buttons and sending commands on a private chat with the bot.
 
