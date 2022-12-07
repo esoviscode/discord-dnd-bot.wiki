@@ -21,7 +21,6 @@ The game is played by interacting with a bot on Discord via clicking buttons and
 
 ## Lobby
 ### ERD
-![lobby ERD](https://github.com/esoviscode/docs/blob/main/wiki_images/lobby_erd.png)
 
 ### Description
 Description of all entity sets
