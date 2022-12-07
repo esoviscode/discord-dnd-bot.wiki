@@ -38,13 +38,13 @@ id of the discord account of the host of this game
 * id_campaign: long  <br/>
 it describes campaign (it is not used in the lobby), possibly it is set after going from starting to active.
 * game_state: enum  <br/>
-Game can be in the following states:
+game can be in the following states: <br/>
  lobby -> in the first phase <br/>
  starting -> when characters are created <br/>
  active -> when is played <br/>
 inactive -> when is stopped (host quitted) finished -> when the game is over(possibly a candidate to delete from database) <br/>
 * players_number: int <br/>
-It describes how many players joined the game. It is used only when the game is created to check wheter player limit is reached or not. It is not mandatory because it can be derived from the database by proper query.
+it describes how many players joined the game. It is used only when the game is created to check wheter player limit is reached or not. It is not mandatory because it can be derived from the database by proper query.
 
 
 #### Player
