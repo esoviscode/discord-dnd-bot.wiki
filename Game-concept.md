@@ -54,6 +54,8 @@ Each player entity describes a single player in a game. In the future (TODO) it 
 * id_player: long
 * id_game: long <br/>
 foreign key to the Game table
+* discord_id: long <br/>
+discord id of the player
 
 
 ### Possible commands
