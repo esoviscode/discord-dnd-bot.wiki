@@ -42,16 +42,14 @@ game can be in the following states: <br/>
  lobby -> in the first phase <br/>
  starting -> when characters are created <br/>
  active -> when is played <br/>
-inactive -> when is stopped (host quitted) finished -> when the game is over(possibly a candidate to delete from database) <br/>
-* players_number: int <br/>
-it describes how many players joined the game. It is used only when the game is created to check wheter player limit is reached or not. It is not mandatory because it can be derived from the database by proper query.
+inactive -> when is stopped (host quitted) finished -> when the game is over(possibly a candidate to delete from database)
 
 
-#### Player
-Each player entity describes a single player in a game. In the future (TODO) it will have many more attributes, like: alignment, backstory, race, class and id_equipment but they are set after character creation not in the lobby. It is linked with the discord account and with the game. In classes it derives from the Creature class.
+#### User
+Each user entity describes a single player in a game. It is linked with the discord account and with the game.
 
 ##### Attributes
-* id_player: long
+* id_user: long
 * id_game: long <br/>
 foreign key to the Game table
 * discord_id: long <br/>
