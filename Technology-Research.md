@@ -122,6 +122,8 @@ Sending DM to author of command
 async def dm(ctx):
      await ctx.author.send('Hi im a discord bot!')
 ```
+### Summary Commands extension 
+This method is more scalable and code is easy to read. It's easy in implementation and is more flexible.
 
 ## Button
 To use buttons as as commands we have to first create Button object, then create method that will be run after clicking button. After that
@@ -145,5 +147,3 @@ async def test(ctx):
 ```
 
 
-### Summary Commands extension 
-This method is more scalable and code is easy to read. It's easy in implementation and is more flexible.
