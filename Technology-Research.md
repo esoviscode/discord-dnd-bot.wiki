@@ -1,8 +1,7 @@
-# Technology Research
-Welcome to Technology Research wiki page!
-## Quick notes
+
+# Quick notes
 In discord API and documentation Server is called Guild.
-## Discord API
+# Discord API
 The Discord API consists of two pieces: the **WebSocket API** and the **REST API**. Broadly speaking, the WebSocket API is used to receive
 events from Discord in real time while the REST API is used to perform actions inside of Discord. Discord doesn't recommend using Discord API
 directly, but instead of it using one of the integrated libraries such as discord.py.
@@ -25,8 +24,8 @@ There are some exceptions, however, and you may sometimes need information that 
 to a WebSocket gateway, one Ready event and one Guild Create event per guild are initially sent to the bot so that it can populate its cache
 with the current state.
 
-## Gathering information for the user
-### Override  _on_message_ method
+# Gathering information for the user
+## Override  _on_message_ method
 If you want to gather information about the users, we need to update the __init__ function a bit. Be sure to add the following intent to the
 Client constructor:
 ```python
@@ -34,8 +33,9 @@ intents = discord.Intents.default()
 intents.members = True
 super().__init__(intents=intents) 
 ```
-We will override the default on_message method to match action to message that user sent. In exaple below if user use command _!members_,
-Bot will send messages with list of members to he same channel. Any command can be added as a case statement.
+We will override the default on_message method to call
+the fuction that matches the command sent by user. In exaple below if user sends message  _"!members"_,
+Bot will send messages with list of members to he same channel. Any command can be added as a case statement. 
 ```python
 async def on_message(self, message: discord.Message) -> None:
     match message.content:
@@ -43,5 +43,85 @@ async def on_message(self, message: discord.Message) -> None:
             members = [member.name for member in self._guild.members]
             await message.channel.send(f"Members: {members}")
 ```
+### Summary on_message
 This method is very easy to implement application with few commands that aren't dependent  on the state of the application. It's poorly
-scalable. In large projects the _on_message_ method would be very long and difficult to understand
+scalable. In large projects the _on_message_ method would be very long and difficult to understand.
+## Commands extension
+discord.py has an extension called discord.ext.commands  
+:warning: You must have access to the message_content intent for the commands extension to function. This must be set both in the developer
+portal and within your code. So in Client constructor you should add:
+```python
+intents = discord.Intents.default()
+intents.message_content = True
+super().__init__(intents=intents)
+```
+There are two ways of registering a command. The first one is by using Bot.command() decorator. The second is using the command() decorator
+followed by Bot.add_command() on the instance. A command must always have at least one parameter, ctx, which is the Context as the first one. In the example below _"bot"_ is the name of Bot instance.
+```python
+import discord
+from discord.ext import commands
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.command()
+async def test(ctx):
+    pass
+
+# or:
+
+@commands.command()
+async def test(ctx):
+    pass
+
+bot.add_command(test)
+```
+We can change the name of function simply changing name parameter in the decorator:
+``` python
+@bot.command(name='list')
+async def _list(ctx, arg):
+    pass
+```
+Many parameters can be passed to a single command, but if you want call function with parameter that has spaces in it, you have to use quotes:
+```python
+@bot.command()
+async def test(ctx, arg1, arg2):
+    await ctx.send(f'You passed {arg1} and {arg2}')    
+```
+Example of command that takes one argument and sends it: \
+\
+![test_photo1](https://discordpy.readthedocs.io/en/latest/_images/positional2.png)
+![test_photo2](https://discordpy.readthedocs.io/en/latest/_images/positional3.png)
+
+When you want to handle parsing of the argument yourself or do not feel like you want to wrap multi-word user input into quotes, you can ask the library to give you the rest as a single argument. We do this by using a keyword-only argument, seen below:
+tuple.
+```python 
+@bot.command()
+async def test(ctx, *, arg):
+    await ctx.send(arg)
+```
+
+As seen earlier, every command must take at least a single parameter, called the Context.
+
+Checking if command came from DM message.
+```python
+@bot.command()
+async def dm_command(ctx):
+    if isinstance(ctx.channel, discord.channel.DMChannel):
+        #do stuff here
+```
+
+Sending DM to author of command
+```python
+@bot.command()
+async def dm(ctx):
+     await ctx.author.send('Hi im a discord bot!')
+```
+
+This parameter gives you access to something called the “invocation context”. Essentially all the information you need to know how the
+command was executed. It contains a lot of useful information:
+* **Context.guild** returns the Guild of the command, if any.
+* **Context.message** returns the Message of the command.
+* **Context.author** returns the Member or User that called the command.
+* **Context.send()** to send a message to the channel the command was used in.
+### Summary Commands extension 
+This method is more scalable and code is easy to read. It's easy in implementation and is more flexible.
