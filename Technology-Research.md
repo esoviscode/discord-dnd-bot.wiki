@@ -101,6 +101,12 @@ async def test(ctx, *, arg):
 ```
 
 As seen earlier, every command must take at least a single parameter, called the Context.
+This parameter gives you access to something called the “invocation context”. Essentially all the information you need to know how the
+command was executed. It contains a lot of useful information:
+* **Context.guild** returns the Guild of the command, if any.
+* **Context.message** returns the Message of the command.
+* **Context.author** returns the Member or User that called the command.
+* **Context.send()** to send a message to the channel the command was used in.
 
 Checking if command came from DM message.
 ```python
@@ -117,11 +123,27 @@ async def dm(ctx):
      await ctx.author.send('Hi im a discord bot!')
 ```
 
-This parameter gives you access to something called the “invocation context”. Essentially all the information you need to know how the
-command was executed. It contains a lot of useful information:
-* **Context.guild** returns the Guild of the command, if any.
-* **Context.message** returns the Message of the command.
-* **Context.author** returns the Member or User that called the command.
-* **Context.send()** to send a message to the channel the command was used in.
+## Button
+To use buttons as as commands we have to first create Button object, then create method that will be run after clicking button. After that
+we assign this method to callback field in Button object. Now, to send it, you have to create View object and add created Button to it with
+*add_item* method. Finally assign View object to view parameter of *ctx.send* method.
+```python
+from discord.ui import Button, View
+
+@bot.command()
+async def test(ctx):
+    button = Button(label="label", style=discord.ButtonStyle.green)
+
+    async def button_callback(interaction):
+        await interaction.response.send_message("Test is working")
+    
+    button.callback = button_callback
+
+    view = View()
+    view.add_item(button)
+    await ctx.send("Hello!", view = view)
+```
+
+
 ### Summary Commands extension 
 This method is more scalable and code is easy to read. It's easy in implementation and is more flexible.
