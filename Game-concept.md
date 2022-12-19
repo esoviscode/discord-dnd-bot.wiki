@@ -42,7 +42,8 @@ game can be in the following states: <br/>
  lobby -> in the first phase <br/>
  starting -> when characters are created <br/>
  active -> when is played <br/>
-inactive -> when is stopped (host quitted) finished -> when the game is over(possibly a candidate to delete from database)
+ inactive -> when is stopped (host quitted) <br/>
+ finished -> when the game is over(possibly a candidate to delete from database)
 
 
 #### User
