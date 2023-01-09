@@ -1,10 +1,32 @@
-# Game concept
 
 A turn-based multiplayer game that is loosely based on D&D, with the action taking place in a dungeon. 
 
 The players explore a dungeon in a party, interacting with the game in a turn-based fashion. The enemies are also a part of the turn order, that means that they can move in between the players' moves. The game is meant to be played by 2-6 players.
 
-The game is played by interacting with a bot on Discord via clicking buttons and sending commands on a private chat with the bot.
+The game is played by interacting with a bot on Discord via clicking buttons and
+sending commands on a private chat with the bot.
+
+- [Modules concept](#modules-concept)
+  - [Modules](#modules)
+  - [Discord module](#discord-module)
+    - [Description](#description)
+    - [Submodules](#submodules)
+  - [Game logic module](#game-logic-module)
+    - [Description](#description-1)
+    - [Submodules](#submodules-1)
+  - [Database module](#database-module)
+    - [Description](#description-2)
+    - [Submodules](#submodules-2)
+- [How to start a game](#how-to-start-a-game)
+- [How to end the game](#how-to-end-the-game)
+- [Lobby concept](#lobby-concept)
+  - [Creating lobby sequence](#creating-lobby-sequence)
+  - [Commands](#commands)
+  - [Entities description](#entities-description)
+  - [Entities structure](#entities-structure)
+    - [Game](#game)
+    - [User](#user)
+- [Class diagram](#class-diagram)
 
 # Modules concept
 
@@ -89,11 +111,6 @@ Connects to the database, provides a proper interface **Python Database API**
 4. Players are put in a lobby to wait for the others
 5. To start the game every palyer must click the ready button, which is sent
    to everyone by DM
-
-# What every player sees and what he can do (GUI)
-- UI
-    - wstępny *draft* może być zrobiony w html/css
-    - możliwość wyabstrahowania elementów w UI, aby używać funkcji, które będą umieszczać dane elementy w odpowiednich sekcjach np. (jest przeznaczone miejsce na ikonkę i istnieje funkcja, która przyjmuję wybraną ikonke jako parametr i automatycznie ją tam wstawia) - wszystko w procesie tworzenia grafiki np. w openCV
 
 # How to end the game
 
