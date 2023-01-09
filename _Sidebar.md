@@ -4,6 +4,7 @@
 - [Home](/esoviscode/discord-bot/wiki/Home) of the wiki
 - [Game concept](/esoviscode/discord-bot/wiki/Game-concept)
 - [User guide](/esoviscode/discord-bot/wiki/User-guide)
+- [Project making process](/esoviscode/discord-bot/wiki/Project-making-process)
 - [Reference guide](/esoviscode/discord-bot/wiki/Reference-guide)
 
 # For development
