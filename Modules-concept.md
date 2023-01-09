@@ -1,5 +1,3 @@
-# Modules concept
-
 ## Modules
 - discord
 - game logic
