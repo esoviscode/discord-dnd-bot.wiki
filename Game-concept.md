@@ -6,111 +6,118 @@ The players explore a dungeon in a party, interacting with the game in a turn-ba
 
 The game is played by interacting with a bot on Discord via clicking buttons and sending commands on a private chat with the bot.
 
-# Koncepcja modułów
+# Modules concept
 
-## Moduły
-- discorda
-- logiki gry
-- komunikacji z bazą danych
+## Modules
+- discord
+- game logic
+- communication with database
 
-Moduły składają się z submodułów. Moduł udostępnia na zewnątrz niektóre funkcjonalności submodułów.
+Modules consist of submodules. A single module provides some functionalities of submodules
 
-## Moduł Discorda
+## Discord module
 
-### Opis
-Moduł, który realizuje obsługę discord.py. 
-- Rejestruje bota
-- rejestruje komendy
-- przeprowadza komunikację
-- zapisuje numery kanałów oraz id użytkowników
+### Description
+A module that implements discord.py support.
+- registers the bot
+- registers commands
+- provides communication with discord
+- stores identification numbres of channels and users
 
-### Submoduły
-- communication - bezpośrednia komunikacja z graczem
-    - każda komenda jest oddzielnym *modułem*
-- init - inicjalizacja bota
+### Submodules
+- communication - direct communication with users
+    - every command is a different *module*
+- init - initialization of bot
 
 
-## Moduł logiki gry
+## Game logic module
 
-### Opis
-Moduł zajmuje się obsługą wszystkich zdarzeń zachodzących podczas rozgrywki.
-- poruszanie się po mapie
-- system walki
-- system tur
-- system zarządzania postacią:
-    - ekwipunkiem
-    - skillami
-- tworzenie postaci
-- generowanie grafik mapy i UI
-- system fabuły 
-    - generowanie scenariusza gry
-    - opisywanie świata przez GM
-    - generowanie losowych zdarzeń
-- obsługa wydarzeń pomiędzy lochami
-- obsługa wydarzeń/akcji działających na graczach (np. debuffy)
+### Description
+A module that handles every event that takes place during the game.
+- moving on the map
+- the combat system
+- the turn system
+- character management:
+    - equipment
+    - skills
+- creating characters
+- generaing map graphics and user interface
+- the story system :
+    - generating game scenario
+    - describing the world by Game Master
+    - generating random events
+- handling events between dungeons
+- handling player-related events/actions (e.g. debuff)
 Moduł definiuje model danych
 
-### Submoduły
-- moduł generowania grafik 
-    - wygenerowanie mapy na podstawie widoku gracza
-- moduł danych 
-    - zawiera klasy np. gracz, istota, item, świat
-- moduł lobby
-    - tworzy i dodaje graczy do lobby
-- moduł fabuły i wydarzeń w grze
-    - wie o wszystkim co się dzieje w świecie gry
-    - wtrąca się w akcje istot
-    - podejmuje znaczące decyzje
-- moduł tur 
-    - wykonywanie tur istot
-    - w trakcie wykonywania akcji sprawdzenie w module fabuły i wydarzeń w grze czy nie nastąpiło zdarzenie wyjątkowe, które może zakończyć się przerwaniem akcji
-- moduł zarządzania postacią
-    - daje możliwość edycji ekwipunku i wyposażenia graczy
-    - udostępnia informacje o statystykach, ekwipunku i wyposażeniu gracza
+### Submodules
+- graphics generating 
+    - generating map from player's perspective
+- data (prototype)
+    - contains classes e.g. player, creature, item, game
+- lobby
+    - creates lobby and adds players to it
+- story and events
+    - knows everything that happens in the game
+    - manages actions of creatures
+    - makes important decisions
+- turns
+    - makes the movements of creatures 
+    - checks if special event happened, that leads to interruption of action
+- character management
+    - allows editing equipment of the player
+
+    - provides information about statistics, equipment and inventory
 
 
 
-## Moduł BD
+## Database module
 
-### Opis
-Łączy się z bazą danych, udostępnia odpowiedni interfejs. 
-Wstępna technologia: **Python Database API**
+### Description
 
-### Submoduły
+Connects to the database, provides a proper interface **Python Database API**
 
-## How to start a game
+### Submodules
 
-1. The host creates the game by executing a command on a discord server
-2. The bot allows for some configuration and creates an ID that is used to join the created lobby
-3. Any player interested in joining the game executes another command with the specified ID
+# How to start a game
+
+1. The host creates the game by executing a command ``/create`` on a discord
+   server
+2. The bot creates an ID that is used to join the created lobby
+3. Any player interested in joining the game executes another command `/join
+   <token>` with the specified ID or clicks the join button that is located under ID
 4. Players are put in a lobby to wait for the others
-5. The host manually starts the game
+5. To start the game every palyer must click the ready button, which is sent
+   to everyone by DM
 
-## What every player sees and what he can do (GUI)
+# What every player sees and what he can do (GUI)
 - UI
     - wstępny *draft* może być zrobiony w html/css
     - możliwość wyabstrahowania elementów w UI, aby używać funkcji, które będą umieszczać dane elementy w odpowiednich sekcjach np. (jest przeznaczone miejsce na ikonkę i istnieje funkcja, która przyjmuję wybraną ikonke jako parametr i automatycznie ją tam wstawia) - wszystko w procesie tworzenia grafiki np. w openCV
 
-## How to end the game
+# How to end the game
 
-## Lobby
-### ERD
-![lobby erd](https://github.com/esoviscode/docs/blob/main/wiki_images/lobby_erd.png)
+# Lobby concept
 
 ### Sekwencja działania lobby
 
-1. Host wywołuje komendę `/create` na kanale prywatnym lub na kanale serwerowym. 
-    - wyświetlona zostaje wiadomość zapraszająca oraz *password* do dołączenia do gry
-2. Każdy z graczy (w tym host) wywołuje komendę `/join <password>`
-    - bot pisze do gracza: *Witaj w lobby [...]* oraz wypisuje:
-        - jacy gracze są już w lobby oraz ich gotowość
-        - jakie są ustawienia gry(kampania, poziom trudności itp) 
-        - przycisk *Ready* do zaanansowania swojej gotowości 
-3. Host w lobby ma możliwość zmiany ustawień gry
-    - przyciski lub jeden przycisk
-4. Host ma dostępny przycisk start, który stanie się aktywny po tym gdy wszyscy gracze zaanonsują swoją gotowość.
+1. Host call `/create` command on private channel or server.
+    - system sends message which contains *token* and **Join button**
+2. Every player (except the host) clicks the button or calls `/join <token>`
+   command
+    - bot messages the player:
+        - which players are in the lobby and if they are ready
+        - what are the settings of the game (campain, difficulty, etc.)
+        - the *Ready button* to define his readiness
+3. The host is able to change the game settings
+   - a button or buttons
+4. If everyone is ready, the host will receive the **start button** 
 5. Host klika przycisk start
-    - w ramach dewelopmentu zostanie wyświetlone każdemu graczowi, że gra została rozpoczęta z danymi graczami
+    - w ramach dewelopmentu zostanie wyświetlone każdemu graczowi, że gra
+      została rozpoczęta z danymi graczami
+5. Host click the start button
+   - every player will receive message informing that the game has started and
+     what players are in the game
 
 ### Description
 Description of all entity sets
@@ -125,7 +132,8 @@ password which each player must type (after join command)
 * id_host: long  <br/>
 id of the discord account of the host of this game
 * id_campaign: long  <br/>
-it describes campaign (it is not used in the lobby), possibly it is set after going from starting to active.
+it describes campaign (it is not used in the lobby), possibly it is set after
+going from starting to active.
 * game_state: enum  <br/>
 game can be in the following states: <br/>
  lobby -> in the first phase <br/>
@@ -148,11 +156,25 @@ discord id of the player
 
 ### Possible commands
 Quick notes about how can specific commands interact with database. <br/>
-/create-> Bot creates a new game object and adds it to the collection of open games. Creates a unique id for this game and a unique password among all games in the lobby state. Bot also creates a new game record in Game table in database, sets discord identity of caller as id_host. It also creates a new Player record with id of the host.
+/create-> Bot creates a new game object and adds it to the collection of open
+games. Creates a unique id for this game and a unique password among all games
+in the lobby state. Bot also creates a new game record in Game table in
+database, sets discord identity of caller as id_host. It also creates a new
+Player record with id of the host.
 
-/join password -> Bot seeks for the game linked with this password in the collection of games in the lobby state. If succeeded (and id_campaign is NULL which means the game is newly created, not resumed) it creates a new Player record linked with this game. Otherwise it gives a proper statement. It should also check if number of players in this game is lower than limit.
+/join password -> Bot seeks for the game linked with this password in the
+collection of games in the lobby state. If succeeded (and id_campaign is NULL
+which means the game is newly created, not resumed) it creates a new Player
+record linked with this game. Otherwise it gives a proper statement. It should
+also check if number of players in this game is lower than limit.
 
-/start password -> Bot checks if the discord member who wrote that command is a host of a game with the given password. If so and if the game is in a lobby state, it initiates the game -> changes game_state to starting if the game is resumed (id_campaign is NULL) or active when it is newly created and if so, it also creates new campaign record. Otherwise it gives a proper statement.
+/start password -> Bot checks if the discord member who wrote that command is a
+host of a game with the given password. If so and if the game is in a lobby
+state, it initiates the game -> changes game_state to starting if the game is
+resumed (id_campaign is NULL) or active when it is newly created and if so, it
+also creates new campaign record. Otherwise it gives a proper statement.
 
-/resume id -> Bot checks if the discord member who wrote that command is the host of the game with the given id. If so and if game_state of this game is inactive it changes it to lobby state. Otherwise it gives a proper statement.
+/resume id -> Bot checks if the discord member who wrote that command is the
+host of the game with the given id. If so and if game_state of this game is
+inactive it changes it to lobby state. Otherwise it gives a proper statement.
 ## Class diagram
