@@ -6,7 +6,7 @@ The players explore a dungeon in a party, interacting with the game in a turn-ba
 The game is played by interacting with a bot on Discord via clicking buttons and
 sending commands on a private chat with the bot.
 
-- [Modules concept](/esoviscode/discord-bot/wiki/_Modules-concept.md)
+- [Modules concept](/esoviscode/discord-bot/wiki/_Modules-concept)
 - [How to start a game](#how-to-start-a-game)
 - [How to end the game](#how-to-end-the-game)
 - [Lobby concept](#lobby-concept)
