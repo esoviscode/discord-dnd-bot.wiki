@@ -1,4 +1,4 @@
-# Database Model
+# Entity sets
 ## Game
 Entity representing a single game.
 * **id_game**: BIGSERIAL PRIMARY KEY
