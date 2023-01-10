@@ -1,3 +1,3 @@
 # Articles speaking about code in modules:
-- [dc module](t)
-- [logic module](b)
+- [dc module](/esoviscode/discord-bot/wiki/Code-in-discord-module)
+- [logic module]()
