@@ -5,5 +5,3 @@ The part of documentation that describes the technical aspects of project, gener
 * [Database Model](/esoviscode/discord-bot/wiki/Database-Model)
 ## Class PIWECZKO
 Some information about class PIWECZKO
-
-## Database Model
