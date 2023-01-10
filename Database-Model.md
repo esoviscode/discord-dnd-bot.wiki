@@ -81,7 +81,7 @@ foreign key to the User table
 * **alignment**: VARCHAR \
 a description of the player's character chosen by user at the start of the game
 * **backstory**: VARCHAR \
-a backstory of the player created py the user at the start of the game
+a backstory of the player created by the user at the start of the game
 * **id_equipment**: BIGINT \
 foreign key to the Equipment table
 * **id_entity**: BIGINT \
