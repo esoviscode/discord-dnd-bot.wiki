@@ -1,1 +1,7 @@
-# Code in lobby module
+## Classes:
+### User:
+defines discord user representation in context of the game and lobby
+### Multiverse:
+contains all the games
+- **get_game**(*token*)
+    - returns game with given token
