@@ -21,3 +21,5 @@ represents particular games and lobbies
         - user_channel_id: private discord channel id
         - username: username
     - returns: None
+- **all_users_ready**(): checks if all users are ready in lobby
+    - returns boolean
