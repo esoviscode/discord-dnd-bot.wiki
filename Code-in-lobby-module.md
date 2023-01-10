@@ -15,3 +15,9 @@ represents particular games and lobbies
         - user_channel_id: private discord channel id
         - username: username
     - returns: None
+- **add_host**(*user_id, user_channel_id, username*): adds player as the host to the game
+    - params:
+        - user_id: users discord id
+        - user_channel_id: private discord channel id
+        - username: username
+    - returns: None
