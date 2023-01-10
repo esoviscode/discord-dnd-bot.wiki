@@ -3,6 +3,7 @@
 # Discord D&D Bot Wiki
 - [Home](/esoviscode/discord-bot/wiki/Home) of the wiki
 - [Game concept](/esoviscode/discord-bot/wiki/Game-concept)
+- [Code documentation](esoviscode/discord-bot/wiki/Modules-in-code)
 - [User guide](/esoviscode/discord-bot/wiki/User-guide)
 - [Project making process](/esoviscode/discord-bot/wiki/Project-making-process)
 - [Reference guide](/esoviscode/discord-bot/wiki/Reference-guide)
