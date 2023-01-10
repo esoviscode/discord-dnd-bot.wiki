@@ -12,6 +12,7 @@ The source code is [here](https://github.com/esoviscode/discord-bot/tree/staging
 ## Index of notable sections
 - [Best practises](/esoviscode/discord-bot/wiki/Best-practises)
 - [Game concept](/esoviscode/discord-bot/wiki/Game-concept)
+- [Code documentation](esoviscode/discord-bot/wiki/Modules-in-code)
 - [Project making process](/esoviscode/discord-bot/wiki/Project-making-process)
 - [Reference guide](/esoviscode/discord-bot/wiki/Reference-guide)
 - [User guide](/esoviscode/discord-bot/wiki/User-guide)
