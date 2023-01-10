@@ -4,6 +4,7 @@
 - communication with database
 
 Modules consist of submodules. A single module provides some functionalities of submodules
+Description of the modules in code can be found [here](/esoviscode/discord-bot/wiki/Modules-in-code)
 
 ## Discord module
 
