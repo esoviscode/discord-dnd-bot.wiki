@@ -1,4 +1,9 @@
 # Entity sets
+
+<p align="center">
+<img src="https://github.com/esoviscode/database/blob/main/database_model/dbmodel.png?raw=true" width="80%" height="80%">
+</p>
+
 ## Game
 Entity representing a single game.
 * **id_game**: BIGSERIAL PRIMARY KEY
