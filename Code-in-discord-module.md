@@ -9,7 +9,7 @@
 ## Classes:
 
 ### Messager:
-contains static methods to manage sending, editing and deleting messages
+contains static methods to manage sending, editing and deleting messages on discord
 - **send_message**(*channel_id, content*): sends message to the channel
     - params:
         - channel_id: id of the channel
@@ -30,7 +30,7 @@ contains static methods to manage sending, editing and deleting messages
     - returns: None
 
 ### MessageTemplates:
-defines message templates used mainly with discord embeds
+defines message templates, used mainly with discord embeds
 
 ### CommandCreate:
 handles `/create` command
