@@ -1,7 +1,18 @@
 # Welcome to Reference guide
 ## Getting Started
 The part of documentation that describes the technical aspects of project, general information about the structure, modules and tools used during production process. 
-* [Class PIWECZKO](#class-piweczko)
-* [Database Model](/esoviscode/discord-bot/wiki/Database-Model)
-## Class PIWECZKO
-Some information about class PIWECZKO
+- [Discord module](/esoviscode/discord-bot/wiki/Code-in-discord-module):
+    - [init.py](/esoviscode/discord-bot/wiki/Code-in-discord-module#initpy)
+    - [Messager](/esoviscode/discord-bot/wiki/Code-in-discord-module#messager)
+    - [MessageTemplates](/esoviscode/discord-bot/wiki/Code-in-discord-module#messagetemplates)
+    - [CommanCreate](/esoviscode/discord-bot/wiki/Code-in-discord-module#commandcreate)
+    - [CommandJoin](/esoviscode/discord-bot/wiki/Code-in-discord-module#commandjoin)
+    - [CommandStart](/esoviscode/discord-bot/wiki/Code-in-discord-module#commandstart)
+- [Logic module](/esoviscode/discord-bot/wiki/Code-in-lobby-module)
+    - [User](/esoviscode/discord-bot/wiki/Code-in-lobby-module#user)
+    - [Multiverse](/esoviscode/discord-bot/wiki/Code-in-lobby-module#multiverse)
+    - [Game](/esoviscode/discord-bot/wiki/Code-in-lobby-module#game)
+    - [HandlerCreate](/esoviscode/discord-bot/wiki/Code-in-lobby-module#handlercreate)
+    - [HandlerJoin](/esoviscode/discord-bot/wiki/Code-in-lobby-module#handlerjoin)
+    - [HandlerStart](/esoviscode/discord-bot/wiki/Code-in-lobby-module#handlerstart)
+- [Database Model](/esoviscode/discord-bot/wiki/Database-Model)
