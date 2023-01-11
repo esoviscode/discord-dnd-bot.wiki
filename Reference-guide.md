@@ -1,6 +1,7 @@
 # Welcome to Reference guide
 ## Getting Started
 The part of documentation that describes the technical aspects of project, general information about the structure, modules and tools used during production process. 
+### Code
 - [Discord module](/esoviscode/discord-bot/wiki/Code-in-discord-module):
     - [init.py](/esoviscode/discord-bot/wiki/Code-in-discord-module#initpy)
     - [Messager](/esoviscode/discord-bot/wiki/Code-in-discord-module#messager)
@@ -15,4 +16,5 @@ The part of documentation that describes the technical aspects of project, gener
     - [HandlerCreate](/esoviscode/discord-bot/wiki/Code-in-lobby-module#handlercreate)
     - [HandlerJoin](/esoviscode/discord-bot/wiki/Code-in-lobby-module#handlerjoin)
     - [HandlerStart](/esoviscode/discord-bot/wiki/Code-in-lobby-module#handlerstart)
+### Data model
 - [Database Model](/esoviscode/discord-bot/wiki/Database-Model)
