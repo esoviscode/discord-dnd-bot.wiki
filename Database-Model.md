@@ -90,7 +90,7 @@ a backstory of the player created by the user at the start of the game
 * **id_equipment**: BIGINT \
 foreign key to the Equipment table
 * **id_creature**: BIGINT \
-foreign key to the Entity table referencing the base entity object of Player entity.
+foreign key to the Creature table referencing the base creature object of Player entity.
 
 ## Skill
 Entity describing skill
