@@ -43,7 +43,7 @@ handles `/start` command
 
 
 ### Database interface
-##Functions representing database queries
+## Functions representing database queries
 
 - **player_eq**(*id_player*): returns Player's Equipment object
   - params:
