@@ -42,7 +42,7 @@ handles `/join` command
 handles `/start` command
 
 
-## Database interface
+### Database interface
 Functions representing database queries
 
 - **player_eq**(*id_player*): returns Player's Equipment object
