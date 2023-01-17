@@ -16,6 +16,6 @@ The part of documentation that describes the technical aspects of project, gener
     - [HandlerCreate](/esoviscode/discord-bot/wiki/Code-in-lobby-module#handlercreate)
     - [HandlerJoin](/esoviscode/discord-bot/wiki/Code-in-lobby-module#handlerjoin)
     - [HandlerStart](/esoviscode/discord-bot/wiki/Code-in-lobby-module#handlerstart)
-- [Database interface](Code-in-discord-module#databesinterface)
+- [Database interface](Code-in-discord-module#databaseinterface)
 ### Data model
 - [Database Model](/esoviscode/discord-bot/wiki/Database-Model)
