@@ -17,5 +17,12 @@ The part of documentation that describes the technical aspects of project, gener
     - [HandlerJoin](/esoviscode/discord-bot/wiki/Code-in-lobby-module#handlerjoin)
     - [HandlerStart](/esoviscode/discord-bot/wiki/Code-in-lobby-module#handlerstart)
 - [Database module](/esoviscode/discord-bot/wiki/Code-in-database-module)
+    - [Player queries](/esoviscode/discord-bot/wiki/Code-in-database-module#player-queries)
+    - [Entity queries](/esoviscode/discord-bot/wiki/Code-in-database-module#entity-queries)
+    - [Creature queries](/esoviscode/discord-bot/wiki/Code-in-database-module#creature-queries)
+    - [Skill queries](/esoviscode/discord-bot/wiki/Code-in-database-module#skill-queries)
+    - [Item queries](/esoviscode/discord-bot/wiki/Code-in-database-module#item-queries)
+    - [Other](/esoviscode/discord-bot/wiki/Code-in-database-module#other)
+
 ### Data model
 - [Database Model](/esoviscode/discord-bot/wiki/Database-Model)
