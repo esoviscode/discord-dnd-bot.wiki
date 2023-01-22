@@ -131,7 +131,7 @@ foreign key to the Item table
 amount of items with id_item possessed by the creature with id_creature
 
 ## Equipment
-Entity which describes quipment as set of specific items
+Entity which describes equipment as set of specific items
 * **id_equipment**: BIGSERIAL PRIMARY KEY
 * **helmet**: BIGINT \
 foreign key to the Item table
@@ -147,3 +147,15 @@ foreign key to the Item table
 foreign key to the Item table
 * **accessory**: BIGINT \
 foreign key to the Item table
+
+## Dialog
+Entity which describes dialog between two entities
+* **id_dialog**: BIGSERIAL PRIMARY KEY
+* **id_speaker**: BIGINT \
+foreign key to the Entity table
+* **id_listener**: BIGINT \
+foreign key to the Entity table
+* **content**: VARCHAR \
+text displayed in this dialog
+* **status**: enum \
+available, not_available, used
