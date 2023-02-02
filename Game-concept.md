@@ -26,10 +26,3 @@ sending commands on a private chat with the bot.
    to everyone by DM
 
 # How to end the game
-
-
-
-
-
-# Class diagram
-![image](https://github.com/esoviscode/docs/blob/main/wiki_images/class_diagram.png?raw=true)
