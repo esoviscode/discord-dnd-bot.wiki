@@ -1,4 +1,5 @@
-![bot logo](https://github.com/esoviscode/discord-bot/blob/staging/.github/images/discord-bot-bg-2.jpg?raw=true)
+![bot logo](https://user-images.githubusercontent.com/19227717/216318937-735e835b-918e-4fd6-a461-f4a7ca0dcdee.png)
+
 
 # Discord D&D Bot Wiki
 - [Home](/esoviscode/discord-bot/wiki/Home) of the wiki
